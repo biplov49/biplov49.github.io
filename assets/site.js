@@ -1,6 +1,12 @@
 (function(){
 var m=document.querySelector('.menu'),n=document.querySelector('.top nav');
 m.addEventListener('click',function(){m.setAttribute('aria-expanded',n.classList.toggle('open'))});
+var h=document.querySelector('.has'),hb=h.querySelector('button');
+var set=function(o){h.classList.toggle('open',o);hb.setAttribute('aria-expanded',o)};
+hb.addEventListener('click',function(){set(!h.classList.contains('open'))});
+document.addEventListener('click',function(e){if(!h.contains(e.target))set(false)});
+h.addEventListener('keydown',function(e){if(e.key==='Escape'){set(false);hb.focus()}});
+h.querySelectorAll('a').forEach(function(x){x.addEventListener('click',function(){set(false)})});
 var q=document.getElementById('q');
 if(q){var t=document.getElementById('topic'),c=document.getElementById('count'),ps=[].slice.call(document.querySelectorAll('.pub'));
 var f=function(){var s=q.value.trim().toLowerCase(),k=0;ps.forEach(function(p){var ok=(!t.value||p.dataset.topic===t.value)&&p.textContent.toLowerCase().indexOf(s)>-1;p.hidden=!ok;if(ok)k++});
